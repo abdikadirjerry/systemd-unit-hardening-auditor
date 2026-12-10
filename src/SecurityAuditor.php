@@ -22,7 +22,7 @@ final class SecurityAuditor
 
         $user =$unit->getLastValue('Service', 'User');
         $dynamicUser = strtolower((string)$unit->getLastValue('Service', 'DynamicUser'));
-        if (($user === null \vert{}\vert{}$user === 'root' || $user === '0') && !in_array($dynamicUser, ['yes', 'true', '1'], true)) {
+        if (($user === null ||$user === 'root' || $user === '0') && !in_array($dynamicUser, ['yes', 'true', '1'], true)) {
             $findings[] = new HardeningFinding( 'CRITICAL', 'User / DynamicUser', 25, 'Service executes with root privileges (no unprivileged User= or DynamicUser=yes configured).', 'DynamicUser=yes' );$dropinLines[] = 'DynamicUser=yes';
         }
 
