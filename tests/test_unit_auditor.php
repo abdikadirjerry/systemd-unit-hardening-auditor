@@ -17,7 +17,7 @@ if ($exposedReport['exposure_score'] < 9.0) {
 }
 
 $hardenedReport = SecurityAuditor::audit(UnitParser::parse('hardened.service', SampleUnits::hardenedSandboxedDaemon()));
-if ($hardenedReport['exposure_score'] !== 0.0 \vert{}\vert{}$hardenedReport['findings'] !== []) {
+if ($hardenedReport['exposure_score'] !== 0.0 ||$hardenedReport['findings'] !== []) {
     throw new RuntimeException('Expected hardened sandboxed daemon to score 0.0 exposure with 0 findings');
 }
 
