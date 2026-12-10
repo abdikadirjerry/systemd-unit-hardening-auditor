@@ -14,7 +14,7 @@ final class UnitParser
 
         foreach ($lines as$rawLine) {
             $trimmed = trim($rawLine);
-            if ($trimmed === '' || str_starts_with($trimmed, '#') \vert{}\vert{} str_starts_with($trimmed, ';')) {
+            if ($trimmed === '' || str_starts_with($trimmed, '#') || str_starts_with($trimmed, ';')) {
                 continue;
             }
 
